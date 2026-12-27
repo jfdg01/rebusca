@@ -143,29 +143,13 @@ no se vuelve a pedir el detalle de cada anuncio.
   móvil. La contraseña **no** se fija por web a propósito: un formulario público que la fije se lo
   queda el primero que lo encuentre.
 
-## Flujo de trabajo (obligatorio)
+## Flujo de trabajo
 
-> **NUNCA trabajar sobre `main`. SIEMPRE crear rama ANTES de cualquier cambio.**
-> Ni una sola edición, ni un solo comando que toque ficheros, antes de `git checkout -b`.
+`main` es siempre desplegable y es lo que corre el VPS. Despliega con `./deploy.sh` después del
+push a `main`.
 
-Ciclo obligatorio para **cualquier** cambio (feature/fix/lo que sea):
-
-1. **Arrancar de `main` limpio.** Si `git status` no está limpio, **PARAR y avisar
-   al usuario** — no se toca nada. Si está limpio: `git checkout main && git pull`.
-2. **Rama propia:** `git checkout -b feat/<lo-que-sea>`. Nunca se trabaja sobre `main`.
-3. **Cambios + commits iterativos** en la rama (los que hagan falta, o ninguno si no aplica).
-4. **Puerta de revisión:** push + enlace **del commit nuevo**, y **parar**. Se aprueba por
-   commit, no por rama. Ver paso 4 del `CLAUDE.md` global — es el mismo, aquí no se redefine.
-5. **Cerrar sobre `main`:**
-   - 1 commit → merge fast-forward.
-   - varios commits → squash a uno solo.
-   Luego push y borrar la rama. Empieza un ciclo nuevo desde el paso 1.
-
-`main` es siempre desplegable y es lo que corre el VPS. Desplegar tras cerrar: `./deploy.sh`.
-
-> **`fc` = "full cycle":** ejecuta el ciclo entero de una (rama → commits → enlace →
-> cerrar sobre `main` → push + borrar rama → `./deploy.sh`), sin ir preguntando entre pasos.
-> **Menos en el enlace: ahí para y espera.** `fc` ahorra preguntas, no la revisión.
+> **`fc` = "full cycle":** haz el cambio con la skill `flujo-git`, hasta el push a `main`, y despliega
+> con `./deploy.sh`, sin preguntar entre pasos. Un Ask para y espera el approved.
 
 ## Cambios de diseño (obligatorio)
 
